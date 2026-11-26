@@ -1,0 +1,22 @@
+openapi: 3.1.0
+info:
+  title: B2B Contact, Cloudflare Email, WhatsApp & Tax ID Enrichment API
+  version: 1.0.0
+  description: Instant zero-browser B2B company domain enrichment decoding Cloudflare data-cfemail, WhatsApp Business numbers, and LATAM/Spain Tax IDs (CUIT, RUT, RFC, NIF/CIF, CNPJ).
+servers:
+  - url: https://b2b-whatsapp-taxid-api.workers.dev
+paths:
+  /v1/extract:
+    get:
+      operationId: extractB2BSignals
+      summary: Enrich a company domain with verified emails, WhatsApp, and Tax IDs
+      parameters:
+        - name: domain
+          in: query
+          required: true
+          schema:
+            type: string
+          example: apify.com
+      responses:
+        '200':
+          description: Structured B2B enrichment payload
